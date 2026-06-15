@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MD Anaesthesia Flashcards</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">RUHS MD Anaesthesia Final Revision</p>
+        <h1>Flashcard Sprint</h1>
+        <p class="subtitle">Pointer-style revision cards for Paper 1–4, with stars, notes, weak-card filtering and cute motivation breaks.</p>
+      </div>
+      <div class="stats">
+        <div><span id="totalCards">0</span><small>Total cards</small></div>
+        <div><span id="seenCards">0</span><small>Seen</small></div>
+        <div><span id="starCount">0</span><small>Starred</small></div>
+      </div>
+    </header>
+
+    <section class="controls">
+      <label>Paper
+        <select id="paperFilter"><option value="all">All papers</option></select>
+      </label>
+      <label>Topic
+        <select id="topicFilter"><option value="all">All topics</option></select>
+      </label>
+      <label>View
+        <select id="modeFilter">
+          <option value="all">All cards</option>
+          <option value="starred">Starred only</option>
+          <option value="weak">Weak / Again only</option>
+          <option value="unseen">Unseen only</option>
+        </select>
+      </label>
+      <input id="searchBox" placeholder="Search topic/question/source..." />
+      <button id="resetBtn" class="ghost">Reset filters</button>
+    </section>
+
+    <main class="layout">
+      <section class="cardPanel">
+        <div id="flashcard" class="flashcard">
+          <div class="cardTop">
+            <span id="cardPaper" class="pill"></span>
+            <span id="cardTopic" class="pill light"></span>
+            <button id="starBtn" class="star" title="Star this card">☆</button>
+          </div>
+
+          <div id="studyCard">
+            <p id="cardSubtopic" class="subtopic"></p>
+            <h2 id="question"></h2>
+            <button id="showAnswerBtn" class="primary">Show answer</button>
+            <div id="answerBox" class="answer hidden"></div>
+            <p id="sourceBox" class="source"></p>
+          </div>
+
+          <div id="quoteCard" class="quoteCard hidden">
+            <p class="quoteLabel">tiny motivation break 💌</p>
+            <h2 id="quoteText"></h2>
+            <button id="heartContinueBtn" class="heart">💖 Continue to next card</button>
+          </div>
+        </div>
+
+        <div class="navButtons">
+          <button id="prevBtn">← Previous</button>
+          <button id="shuffleBtn">Shuffle</button>
+          <button id="nextBtn" class="primary">Next →</button>
+        </div>
+
+        <div class="rateButtons">
+          <button data-rating="again" class="rate again">Again / Weak</button>
+          <button data-rating="good" class="rate good">Good</button>
+          <button data-rating="strong" class="rate strong">Strong</button>
+        </div>
+
+        <section class="notes">
+          <label>Your note for this card</label>
+          <textarea id="noteBox" placeholder="Add your own memory trick, missing point, textbook page, teacher note..."></textarea>
+          <p class="tiny">Notes and stars are saved in this browser using localStorage.</p>
+        </section>
+      </section>
+
+      <aside class="sidePanel">
+        <button id="allCardsBtn" class="wide">See all cards</button>
+        <button id="sourceBtn" class="wide ghost">Source legend</button>
+        <div class="progress">
+          <div class="bar"><span id="progressBar"></span></div>
+          <p id="progressText"></p>
+        </div>
+        <div class="tip">
+          <h3>How to revise</h3>
+          <p>Read the question → say answer aloud → reveal → mark Again/Good/Strong. Star cards you want in a final September-only list.</p>
+        </div>
+      </aside>
+    </main>
+
+    <section id="allCardsView" class="allCards hidden">
+      <div class="sectionHead">
+        <h2>All visible cards</h2>
+        <button id="closeAllBtn" class="ghost">Close</button>
+      </div>
+      <div id="allCardsList"></div>
+    </section>
+
+    <section id="sourceView" class="allCards hidden">
+      <div class="sectionHead">
+        <h2>Source legend</h2>
+        <button id="closeSourceBtn" class="ghost">Close</button>
+      </div>
+      <p class="tiny">Cards are pointer notes for exam revision. For exact doses, anticoagulation timing, CPR updates and hospital workflow, verify the latest official/local guideline.</p>
+      <div id="sourceList"></div>
+    </section>
+  </div>
+
+  <script src="flashcards.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
